@@ -58,7 +58,7 @@ Ziyun Chen, Zhiyi Huang, Dongchen Li, Zhihao Gavin Tang
 SODA 2025, invited to TALG special issue
 
 **Stochastic Online Correlated Selection**   
-Ziyun Chen, Zhiyi Huang and Enze Sun  
+Ziyun Chen, Zhiyi Huang, Enze Sun  
 FOCS 2024
 
 **Simultaneous Auctions are Approximately Revenue-Optimal for Subadditive Bidders**  
