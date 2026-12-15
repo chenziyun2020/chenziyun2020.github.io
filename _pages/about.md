@@ -18,6 +18,6 @@ latest_posts:
   enabled: false
 ---
 
-I'm a PhD student at the University of Washington, advised by Prof. Jerry Li. I am broadly interested in theoretical computer science, especially learning theory and quantum information theory. Recently, I have also developed a strong interest in LLMs, particularly post-training and RL algorithms.
+I'm a PhD student at the University of Washington, advised by Prof. Jerry Li. I am broadly interested in theoretical computer science, especially learning theory and quantum information theory. Recently, I have also developed a strong interest in LLMs, particularly post-training and RL algorithms. 
 
 Prior to my graduate studies, I received my bachelor's degree from Tsinghua University (Yao Class) in 2024. During my undergraduate studies, I worked on algorithmic game theory and online algorithms.

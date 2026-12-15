@@ -24,7 +24,7 @@ nav_order: 2
 render_with_liquid: false
 ---
 
-**Optimal Trace Distance Estimation**  
+**Optimal Trace Distance Estimation** 
 Ziyun Chen, Minbo Gao, Qisheng Wang
 
 **Sample-Optimal Estimation of the Fréchet Inception Distance**  
