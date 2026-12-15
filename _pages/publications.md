@@ -42,11 +42,11 @@ Ziyun Chen, Jerry Li, Joseph Slote
 FOCS 2026
 
 **Separating Oblivious and Adaptive Models of Variable Selection**  
-Ziyun Chen Jerry Li, Kevin Tian, Yusong Zhu   
+Ziyun Chen, Jerry Li, Kevin Tian, Yusong Zhu   
 COLT 2026
 
 **High-Accuracy List-Decodable Mean Estimation**  
-Ziyun Chen Spencer Compton, Daniel Kane, Jerry Li  
+Ziyun Chen, Spencer Compton, Daniel Kane, Jerry Li  
 STOC 2026
 
 **Improved Regret and Contextual Linear Extension for Pandora's Box and Prophet Inequality**   
