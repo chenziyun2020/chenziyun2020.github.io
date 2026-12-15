@@ -1,0 +1,20 @@
+---
+layout: page
+---
+{% assign manual = content | strip %}
+{% if manual != empty %}
+  <div class="manual-publications">
+    {{ content }}
+  </div>
+{% endif %}
+
+{% capture paper_count %}{% bibliography_count %}{% endcapture %}
+{% assign paper_count = paper_count | strip | plus: 0 %}
+{% if paper_count > 0 %}
+  {% include bib_search.liquid %}
+  <div class="publications">
+    {% bibliography %}
+  </div>
+{% elsif manual == empty %}
+  <p>No publications listed yet.</p>
+{% endif %}

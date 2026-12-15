@@ -1,0 +1,86 @@
+name: Build or publish
+
+# No push trigger. Choose "Run workflow" and explicitly opt in to publishing.
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish this version on GitHub Pages (public repository only)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: "3.3.5"
+          bundler-cache: true
+      - name: Prepare image tools
+        run: |
+          if ! command -v convert >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y imagemagick
+          fi
+      - name: Build al-folio
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --trace
+      - name: Verify the homepage, publications and theme assets
+        run: |
+          test -s _site/index.html
+          test -s _site/publications/index.html
+          test -s _site/assets/css/main.css
+          test -s _site/assets/css/tailwind.css
+          grep -q 'href="/publications/' _site/index.html
+          grep -q 'Publications and Preprints' _site/publications/index.html
+          grep -q 'Authors are ordered alphabetically' _site/publications/index.html
+          if grep -q '^cv_path: "/assets/pdf/cv.pdf"' _config.yml; then
+            test -s _site/assets/pdf/cv.pdf
+            for page in _site/index.html _site/publications/index.html; do
+              grep -q 'href="/assets/pdf/cv.pdf"' "$page"
+            done
+          else
+            test ! -e _site/assets/pdf/cv.pdf
+            if grep -qi '/assets/pdf/cv.pdf' _site/index.html _site/publications/index.html; then
+              echo "Unpublished CV linked in navigation"
+              exit 1
+            fi
+          fi
+          test ! -e _site/README.md
+          test ! -e _site/al-folio-editor.html
+          test ! -e _site/al-folio-text-editor.html
+      - name: Package site for publication
+        if: inputs.publish && github.event.repository.private == false && github.ref_name == github.event.repository.default_branch
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: inputs.publish && github.event.repository.private == false && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
